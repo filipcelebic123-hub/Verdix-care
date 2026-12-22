@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<title>VERDIX CARE</title>
+<style>
+:root{color-scheme:dark;--bg:#0e111a;--panel:#181e2b;--panel2:#20283a;--text:#f4f6fb;--muted:#aab4c7;--accent:#8be0b0;--line:#30394c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#141c2a,#0e111a 48%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:900;letter-spacing:2px;font-size:20px}.tag{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1px}
+h1{font-size:32px;line-height:1.05;margin:26px 0 8px}p{color:var(--muted);line-height:1.5}.tabs{display:flex;gap:8px;overflow:auto;margin:22px 0}.tabs button{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:11px 15px;border-radius:999px;font-weight:700}.tabs button.active{background:var(--accent);color:#102018;border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}.card h2{margin:0 0 6px;font-size:19px}.sub{font-size:13px;color:var(--muted);margin:0 0 13px}.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.item input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px}.item strong{display:block}.item small{display:block;color:var(--muted);margin-top:3px;line-height:1.4}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--accent);font-size:12px;margin:4px 4px 0 0}.progress{height:9px;background:#30394c;border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+button.action{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 14px;font-weight:700}button.action:active{transform:scale(.98)}
+.daygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day{background:var(--panel2);padding:12px;border-radius:12px}.day b{display:block;margin-bottom:4px}.day span{color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--muted);background:#20283a;padding:12px;border-radius:12px;line-height:1.5}.hidden{display:none}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="logo">VERDIX <span style="color:var(--accent)">CARE</span></div><div class="tag">YOUR DAILY RESET</div></div>
+<h1>Ta hand om dig.<br><span style="color:var(--accent)">På ditt sätt.</span></h1>
+<p>En enkel plats för dina rutiner, taekwondo, återhämtning och self-care. Inget måste vara perfekt – gör det du orkar idag.</p>
+<div class="card">
+ <h2>Din dag</h2><p class="sub" id="date"></p>
+ <div style="display:flex;justify-content:space-between"><strong>Avklarat idag</strong><strong id="count">0 / 8</strong></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <button class="action" id="reset">Nollställ dagens checklista</button>
+</div>
+<nav class="tabs">
+<button class="active" data-tab="today">Idag</button><button data-tab="skin">Skincare</button><button data-tab="training">Träning</button><button data-tab="habits">Vardag</button>
+</nav>
+<section id="today">
+ <div class="card"><h2>☀️ Morgonrutin</h2><p class="sub">En lugn start på dagen</p>
+ <label class="item"><input type="checkbox" data-check><span><strong>Tvätta ansiktet</strong><small>Mild rengöring eller bara ljummet vatten om huden känns torr.</small></span></label>
+ <label class="item"><input type="checkbox" data-check><span><strong>Återfukta och använd solskydd</strong><small>Ansiktskräm och SPF 30–50 när du ska ut.</small></span></label>
+ <label class="item"><input type="checkbox" data-check><span><strong>Ät frukost</strong><small>Ge kroppen energi inför skolan.</small></span></label></div>
+ <div class="card"><h2>🌙 Kvällsrutin</h2><p class="sub">Varva ner innan läggdags</p>
+ <label class="item"><input type="checkbox" data-check><span><strong>Rengör ansiktet</strong><small>Tvätta bort smuts, svett och solskydd.</small></span></label>
+ <label class="item"><input type="checkbox" data-check><span><strong>Smörj in ansiktet</strong><small>Använd en mild återfuktande kräm.</small></span></label>
+ <label class="item"><input type="checkbox" data-check><span><strong>Borsta tänderna</strong><small>Morgon och kväll hjälper till att hålla tänderna friska.</small></span></label>
+ <label class="item"><input type="checkbox" data-check><span><strong>Förbered dig för sömn</strong><small>Lägg undan mobilen en stund och sikta på 8–10 timmars sömn.</small></span></label>
+ <label class="item"><input type="checkbox" data-check><span><strong>Ät och drick regelbundet</strong><small>Ät ordentligt under dagen och drick vatten när du är törstig.</small></span></label></div>
+</section>
+<section id="skin" class="hidden">
+ <div class="card"><h2>🧴 Skincare – morgon</h2><p class="sub">Börja enkelt. Du behöver inte många produkter.</p>
+ <div class="item"><span>1.</span><span><strong>Mild rengöring</strong><small>Om huden känns torr kan du skölja med ljummet vatten i stället. CeraVe Foaming Cleanser passar främst normal/fet hud.</small></span></div>
+ <div class="item"><span>2.</span><span><strong>Återfuktning</strong><small>En enkel, parfymfri ansiktskräm.</small></span></div>
+ <div class="item"><span>3.</span><span><strong>Solskydd SPF 30–50</strong><small>Applicera som sista steg när du ska ut. Återapplicera vid längre utevistelse.</small></span></div></div>
+ <div class="card"><h2>🌙 Skincare – kväll</h2>
+ <div class="item"><span>1.</span><span><strong>Rengöring</strong><small>Tvätta varsamt, särskilt efter träning.</small></span></div>
+ <div class="item"><span>2.</span><span><strong>Återfuktande kräm</strong><small>Smörj ett tunt lager på huden.</small></span></div></div>
+ <div class="note">Tips: Testa nya produkter en i taget. Undvik att skrubba eller klämma finnar. Om huden svider, blir röd eller irriterad – pausa produkten. Vid besvärlig akne kan du prata med en vuxen eller skolsköterskan.</div>
+</section>
+<section id="training" class="hidden">
+ <div class="card"><h2>🥋 Veckoplan</h2><p class="sub">Anpassa dagarna efter ditt riktiga taekwondoschema. Vila när kroppen behöver det.</p>
+ <div class="daygrid">
+ <div class="day"><b>Måndag</b><span>Lätt helkroppsstyrka</span></div><div class="day"><b>Tisdag</b><span>Taekwondo eller återhämtning</span></div>
+ <div class="day"><b>Onsdag</b><span>Promenad + rörlighet</span></div><div class="day"><b>Torsdag</b><span>Taekwondo eller återhämtning</span></div>
+ <div class="day"><b>Fredag</b><span>Lätt helkroppsstyrka</span></div><div class="day"><b>Lördag</b><span>Valfri rolig aktivitet</span></div>
+ <div class="day"><b>Söndag</b><span>Vila</span></div></div></div>
+ <div class="card"><h2>💪 Lätt styrkepass</h2><p class="sub">Cirka 20 minuter inklusive uppvärmning. Fokusera på teknik, inte maxprestation.</p>
+ <div class="item"><span>•</span><span><strong>Värm upp 3–5 min</strong><small>Gå på stället och rör igenom lederna lugnt.</small></span></div>
+ <div class="item"><span>•</span><span><strong>Armhävningar mot vägg eller golv</strong><small>2 set med en bekväm mängd repetitioner.</small></span></div>
+ <div class="item"><span>•</span><span><strong>Knäböj</strong><small>2 set med lugna, kontrollerade repetitioner.</small></span></div>
+ <div class="item"><span>•</span><span><strong>Bird dog</strong><small>2 set, växla sida och håll balansen.</small></span></div>
+ <div class="item"><span>•</span><span><strong>Lugn rörlighet</strong><small>Avsluta med några minuters lätt stretch.</small></span></div>
+ <p class="sub">Hoppa över styrkepasset om du redan tränat hårt eller är trött. Avbryt om något gör ont.</p></div>
+</section>
+<section id="habits" class="hidden">
+ <div class="card"><h2>🌿 Små vanor som hjälper</h2>
+ <div class="item"><span>💧</span><span><strong>Drick vatten regelbundet</strong><small>Ha gärna vatten tillgängligt under dagen.</small></span></div>
+ <div class="item"><span>🍽️</span><span><strong>Ät varierat och regelbundet</strong><small>Mat ger energi till skola, vardag och träning.</small></span></div>
+ <div class="item"><span>😴</span><span><strong>Prioritera sömn</strong><small>För tonåringar är ungefär 8–10 timmar en bra riktlinje.</small></span></div>
+ <div class="item"><span>🧠</span><span><strong>Prata snällt med dig själv</strong><small>Du behöver inte jämföra din kropp eller ditt utseende med andra.</small></span></div>
+ <div class="item"><span>🧼</span><span><strong>Grundläggande hygien</strong><small>Byt kläder och underkläder dagligen och duscha efter svettig träning.</small></span></div></div>
+ <div class="note">Det här är en hjälpsam rutin – inte ett krav eller ett betyg. En missad dag är helt okej. Börja bara om nästa dag.</div>
+</section>
+<div class="footer">VERDIX CARE · Gjord för att stötta bra vanor, inte perfektion.</div>
+</main>
+<script>
+const checks=[...document.querySelectorAll('[data-check]')];
+const date=new Date();document.getElementById('date').textContent=date.toLocaleDateString('sv-SE',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const key='verdix-care-'+date.toISOString().slice(0,10);
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');checks.forEach((c,i)=>c.checked=!!saved[i]);}catch(e){}
+function update(){const n=checks.filter(c=>c.checked).length;document.getElementById('count').textContent=n+' / '+checks.length;document.getElementById('bar').style.width=(n/checks.length*100)+'%';try{localStorage.setItem(key,JSON.stringify(checks.map(c=>c.checked)));}catch(e){}}
+checks.forEach(c=>c.addEventListener('change',update));update();
+document.getElementById('reset').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);update()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));}));
+</script>
+</body></html>
